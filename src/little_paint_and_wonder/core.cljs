@@ -28,11 +28,11 @@
                     {:src "/assets/unicorn-set.jpeg" :alt "Unicorn paint-your-own set" :title "Unicorn Set" :description "A magical unicorn-themed plaster pack with paints and a brush."}
                     {:src "/assets/kraft-paper-gift-box.jpeg" :alt "Kraft paper gift box" :title "Kraft Paper Gift Box" :description "A kraft paper gift box for presenting your creative set."}
                     {:src "/assets/mermaid-tale.jpeg" :alt "Mermaid tale plaster pieces" :title "Mermaid Tale" :description "Cake size mermaid tale."}
-                    {:src "/assets/image0.jpeg" :alt "0" :title "0" :description ""}
-                    {:src "/assets/image1.jpeg" :alt "1" :title "1" :description ""}
-                    {:src "/assets/image2.jpeg" :alt "2" :title "2" :description ""}
-                    {:src "/assets/image3.jpeg" :alt "3" :title "3" :description ""}
-                    {:src "/assets/image4.jpeg" :alt "4" :title "4" :description ""}])
+                    {:src "/assets/image0.jpeg" :alt "0" :title "" :description ""}
+                    {:src "/assets/image1.jpeg" :alt "1" :title "" :description ""}
+                    {:src "/assets/image2.jpeg" :alt "2" :title "" :description ""}
+                    {:src "/assets/image3.jpeg" :alt "3" :title "" :description ""}
+                    {:src "/assets/image4.jpeg" :alt "4" :title "" :description ""}])
 (defn change-gallery! [amount] (swap! app-state update :gallery-index #(mod (+ % amount) (count gallery-items))))
 (defn gallery []
   (r/with-let [timer (js/setInterval #(change-gallery! 1) 5000)]
