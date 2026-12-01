@@ -13,7 +13,7 @@
 (defn header [] [:header.site-header [:div.wrap.header-inner [brand] [:nav.desktop-nav {:aria-label "Main navigation"} (for [[id label] nav-items] ^{:key (name id)} [:button {:class (when (= id (:page @app-state)) "active") :on-click #(go! id)} label])] [:div.header-actions [theme-toggle] [:a.instagram-link {:href instagram-url :target "_blank" :rel "noreferrer" :aria-label "Follow Little Paint & Wonder on Instagram"} [icon :instagram]] [:button.menu-button {:on-click #(swap! app-state update :menu-open? not) :aria-label "Open navigation"} [icon :menu]]] (when (:menu-open? @app-state) [:nav.mobile-nav {:aria-label "Mobile navigation"} (for [[id label] nav-items] ^{:key (name id)} [:button {:on-click #(go! id)} label])])]])
 (defn hero [] [:section.hero [:div.wrap.hero-grid [:div.hero-copy [:p.eyebrow "A little bit of wonder"] [:h1 "Create, paint" [:br] "and " [:em "wonder."]] [:p.lead "Every Little Paint & Wonder creation starts as a blank canvas. Choose your colours, add your creativity, and make something completely your own."] [:div.hero-actions [:button.button.primary {:on-click #(go! :pricing)} "View pricing" [icon :arrow]] [:a.text-link {:href instagram-url :target "_blank" :rel "noreferrer"} "Follow our creations"]] [:div.trust-row [icon :heart] [:p [:strong "Made with love in Australia"] "Craft activities for little creators aged 3+."]]] [:div.hero-art {:aria-label "Little Paint & Wonder logo artwork"} [:img {:src "/assets/hero-logo-transparent.png" :alt "Little Paint & Wonder creative craft logo" :width 640 :height 640 :fetchpriority "high" :decoding "async"}] [:span.hero-sticker "Made in" [:br] "Australia"]]]])
 (defn story [] [:section.intro.wrap [:p.eyebrow "A small creative studio"] [:h2 "A world for little hands and big imaginations."] [:p "We make keepsake craft activities that let children play with colour, discover their own ideas and create something they can be proud of. Every kit is prepared with love in Australia."] [:div.value-cards [:article [icon :heart] [:h3 "Choose your colours"] [:p "Bring your own palette, personality and point of view."]] [:article [icon :shield] [:h3 "Create with care"] [:p "Simple material and safety guidance is always close by."]] [:article [icon :sun] [:h3 "Coming soon"] [:p "Online ordering and e-commerce are on their way — watch this space."]]]])
-(def plaster-packs [{:name "1 pack" :price "$5"} {:name "1 Pack (Kraft Paper Gift Box)" :price "$7.50"} {:name "1 Large Plaster Pack" :price "$10"} {:name "1 Large Party Bag" :price "$20"}])
+(def plaster-packs [{:name "1 pack" :price "$5"} {:name "1 Pack (Kraft Paper Gift Box)" :price "$7.50"} {:name "1 Large Plaster Pack" :price "$10"} {:name "1 Large Party Bag" :price "$20"} {:name "1 Party Pack" :price "$70"}])
 (def colour-paint-strips [{:name "1 strip" :price "$2.50"} {:name "3+ strips" :price "$2.00 each"}])
 (def pearl-paint-strips [{:name "1 strip" :price "$3.00"} {:name "3 strips" :price "$7.50"}])
 (def mini-brushes [{:name "6 brushes" :price "$1.00"}])
@@ -31,7 +31,10 @@
                     {:src "/assets/image1.jpeg" :alt "1" :title "" :description ""}
                     {:src "/assets/image2.jpeg" :alt "2" :title "" :description ""}
                     {:src "/assets/image3.jpeg" :alt "3" :title "" :description ""}
-                    {:src "/assets/image4.jpeg" :alt "4" :title "" :description ""}])
+                    {:src "/assets/image4.jpeg" :alt "4" :title "" :description ""}
+                    {:src "/assets/61a28710-1f31-476c-b7c7-7759748f3e01.jpeg" :alt "5" :title "" :description ""}
+                    {:src "/assets/ba9965ed-d12b-4e09-a7cd-de68bf32cb0a.jpeg" :alt "6" :title "" :description ""}
+                    ])
 (defn change-gallery! [amount] (swap! app-state update :gallery-index #(mod (+ % amount) (count gallery-items))))
 (defn gallery []
   (r/with-let [timer (js/setInterval #(change-gallery! 1) 5000)]
